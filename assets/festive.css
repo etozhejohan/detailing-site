@@ -1,0 +1,100 @@
+.festive-toggle {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #536674;
+  border-radius: 6px;
+  background: #10191f;
+  color: #e6f4ff;
+  cursor: pointer;
+  font: inherit;
+  font-size: .79rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.festive-toggle[hidden] { display: none; }
+.festive-toggle:hover { border-color: #9dcfe5; }
+.festive-toggle[aria-pressed="true"] {
+  border-color: #edcc75;
+  background: #272319;
+  color: #ffe4a3;
+  box-shadow: inset 0 0 16px #f7c74b14, 0 0 16px #f7c74b16;
+}
+
+.festive-toggle--compact { padding-inline: 8px; }
+.festive-toggle--compact .festive-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.festive-toggle .festive-icon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 1px 15px no-repeat,
+    radial-gradient(circle, currentColor 1.1px, transparent 1.7px) center top / 4px 4px no-repeat,
+    radial-gradient(circle, currentColor 1.1px, transparent 1.7px) center bottom / 4px 4px no-repeat;
+}
+
+.festive-icon::before, .festive-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+}
+.festive-icon::before { transform: rotate(60deg); }
+.festive-icon::after { transform: rotate(-60deg); }
+
+.festive-snow, .festive-garland {
+  position: fixed;
+  pointer-events: none;
+  user-select: none;
+}
+
+.festive-snow {
+  inset: 0;
+  z-index: 8;
+  width: 100%;
+  height: 100%;
+}
+
+.festive-garland {
+  z-index: 9;
+  inset: 0 0 auto;
+  height: 22px;
+  background:
+    radial-gradient(ellipse 4px 5px at 18px 7px, #fff4bd 12%, #f9d56d 46%, transparent 62%) 0 0 / 132px 22px repeat-x,
+    radial-gradient(ellipse 4px 5px at 50px 13px, #e6fbff 12%, #a5e1fc 46%, transparent 62%) 0 0 / 132px 22px repeat-x,
+    radial-gradient(ellipse 4px 5px at 82px 13px, #fff0c1 12%, #e8ad52 46%, transparent 62%) 0 0 / 132px 22px repeat-x,
+    radial-gradient(ellipse 4px 5px at 114px 7px, #e6fbff 12%, #a5e1fc 46%, transparent 62%) 0 0 / 132px 22px repeat-x,
+    radial-gradient(ellipse 65px 19px at 66px -7px, transparent 94%, #87929a94 98%, transparent 102%) 0 0 / 132px 22px repeat-x;
+  filter: drop-shadow(0 1px 4px #a5d5eea1);
+  animation: festive-lights 5.5s ease-in-out infinite alternate;
+}
+
+.is-festive .site-header {
+  box-shadow: inset 0 13px 20px -21px #b3e4ff, 0 5px 25px #79bcea1c;
+}
+
+.is-festive-paused .festive-garland { animation-play-state: paused; }
+
+@keyframes festive-lights {
+  from { opacity: .68; filter: drop-shadow(0 1px 2px #a5d5ee80); }
+  to { opacity: 1; filter: drop-shadow(0 1px 5px #cbebffd9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-garland { animation: none; }
+}

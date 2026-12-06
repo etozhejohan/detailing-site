@@ -3,20 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Darktime, Мурманск | Демонстрационный сайт</title>
-  <meta name="description" content="Демонстрационный сайт детейлинг-студии Darktime в Мурманске. Полировка кузова, керамическое покрытие, химчистка салона и шумоизоляция.">
+  <title>Darktime | Детейлинг в Мурманске</title>
+  <meta name="description" content="Автодетейлинг Darktime в Мурманске. Полировка кузова, керамическое покрытие, химчистка салона и шумоизоляция.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#080b0f">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://etozhejohan.github.io/detailing-site/assets/img/inspection.webp">
   <meta property="og:title" content="Darktime, Мурманск">
-  <meta property="og:description" content="Демонстрационный сайт с интерактивом «до и после» и четырьмя опытами по уходу за автомобилем.">
+  <meta property="og:description" content="Сравните покрытие под инспекционной лампой и выберите уход за автомобилем.">
   <link rel="icon" href="./assets/img/mark.png" type="image/png">
   <link rel="stylesheet" href="./assets/fonts.css">
   <link rel="stylesheet" href="./assets/site.css">
   <link rel="stylesheet" href="./assets/lab.css">
+  <link rel="stylesheet" href="./assets/gallery.css">
+  <link rel="stylesheet" href="./assets/festive.css">
+  <link rel="stylesheet" href="./assets/studio.css">
+  <link rel="stylesheet" href="./assets/motion.css">
   <script defer src="./assets/site.js"></script>
   <script defer src="./assets/lab.js"></script>
+  <script defer src="./assets/gallery.js"></script>
+  <script defer src="./assets/festive.js"></script>
+  <script defer src="./assets/content.js"></script>
+  <script defer src="./assets/motion.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -26,11 +35,16 @@
         <img src="./assets/img/mark.png" width="38" height="38" alt="">
         <span><strong>Darktime</strong><small>Автодетейлинг</small></span>
       </a>
+      <button class="festive-toggle" type="button" aria-label="Снег и огни, новогодний режим" aria-pressed="false" data-festive-toggle hidden>
+        <span class="festive-icon" aria-hidden="true"></span>
+        <span class="festive-label">Снег и огни</span>
+      </button>
       <nav class="site-nav" aria-label="Разделы сайта">
         <a href="#services">Услуги</a>
-        <a href="#lab">Лаборатория</a>
-        <a href="#process">Этапы</a>
+        <a href="#lab">Опыты</a>
+        <a href="#gallery">Галерея</a>
         <a href="#faq">Вопросы</a>
+        <a class="header-contact-mobile" href="#contact">Контакт</a>
       </nav>
       <a class="header-contact" href="#contact">Контакт <span aria-hidden="true">↗</span></a>
     </div>
@@ -40,30 +54,29 @@
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-layout">
         <div class="hero-copy">
-          <p class="demo-label">Демонстрационный сайт</p>
+          <p class="hero-tag">Детейлинг в Мурманске</p>
           <h1 id="hero-title">Зеркало<br>вместо<br>паутинки</h1>
-          <p class="hero-intro">Полировка кузова, керамика, химчистка салона и шумоизоляция. Сравните, как выглядит лак под инспекционным светом.</p>
+          <p class="hero-intro">Полировка, керамика, химчистка и шумоизоляция в Мурманске. Передвиньте разделитель и посмотрите, как под лампой видны риски на лаке.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#services">Выбрать услугу</a>
-            <a class="button button-outline" href="#lab">Смотреть опыты</a>
+            <a class="button button-primary" href="#services"><span id="hero-primary-label">Посмотреть услуги</span></a>
+            <a class="button button-outline" href="#lab"><span id="hero-secondary-label">Смотреть опыты</span></a>
           </div>
         </div>
 
         <figure class="comparison">
           <div class="comparison-media" id="paint-comparison">
-            <img class="comparison-image" src="./assets/img/inspection.webp" srcset="./assets/img/inspection-small.webp 768w, ./assets/img/inspection.webp 1440w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1290px) 57vw, 716px" width="1440" height="960" alt="Графитовое купе с отражением шестигранных ламп на капоте" fetchpriority="high">
+            <img class="comparison-image" data-hero-after src="./assets/media/hood-after.webp" srcset="./assets/media/hood-after-small.webp 560w, ./assets/media/hood-after.webp 887w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1290px) 57vw, 716px" width="887" height="887" alt="Графитовый капот под инспекционной лампой: круговые риски до полировки и чистое отражение после" fetchpriority="high" draggable="false">
             <div class="comparison-before" aria-hidden="true">
-              <img class="comparison-image" src="./assets/img/inspection.webp" srcset="./assets/img/inspection-small.webp 768w, ./assets/img/inspection.webp 1440w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1290px) 57vw, 716px" width="1440" height="960" alt="">
-              <div class="comparison-swirl"></div>
+              <img class="comparison-image" data-hero-before src="./assets/media/hood-before.webp" srcset="./assets/media/hood-before-small.webp 560w, ./assets/media/hood-before.webp 887w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1290px) 57vw, 716px" width="887" height="887" alt="" draggable="false">
             </div>
             <div class="comparison-divider" aria-hidden="true"><span>‹ ›</span></div>
-            <span class="comparison-label comparison-label-before">До</span>
+            <span class="comparison-label comparison-label-before">До полировки</span>
             <span class="comparison-label comparison-label-after">После</span>
           </div>
           <figcaption class="comparison-footer">
-            <label for="paint-slider">Граница «до / после»</label>
+            <label for="paint-slider">Граница сравнения</label>
             <input id="paint-slider" type="range" min="0" max="100" value="44" aria-describedby="paint-caption">
-            <small id="paint-caption">Сгенерированная иллюстрация</small>
+            <small id="paint-caption">Иллюстрация эффекта полировки</small>
           </figcaption>
         </figure>
       </div>
@@ -115,7 +128,7 @@
       </div>
       <div class="lab-body">
         <h3>Полировка лака</h3>
-        <p>Рассеянный свет подчёркивает мелкие круговые риски. На более ровном участке контур лампы отражается чётче.</p>
+        <p>Под инспекционной лампой видны мелкие круговые риски. На более ровном участке контур лампы отражается чётче.</p>
         <div class="lab-range-wrap" hidden>
           <label for="lab-range-polish">Сравнить отражения</label>
           <input type="range" min="0" max="100" value="50" id="lab-range-polish">
@@ -180,11 +193,51 @@
   </div>
 </section>
 
+<section class="gallery-section section" id="gallery" aria-labelledby="gallery-title">
+  <div class="shell">
+    <div class="section-head gallery-head">
+      <h2 class="section-title" id="gallery-title" tabindex="-1">Фото и видео</h2>
+      <p>Кузов под светом, детали салона и процесс работы.</p>
+    </div>
+    <ul class="gallery-grid" id="gallery-items">
+      <li class="gallery-item">
+        <article class="gallery-card gallery-card--placeholder">
+          <div class="gallery-visual gallery-visual--paint" aria-hidden="true"><span></span></div>
+          <div class="gallery-card-copy"><p class="gallery-format">Место для фото</p><h3>Кузов под светом</h3></div>
+        </article>
+      </li>
+      <li class="gallery-item">
+        <article class="gallery-card gallery-card--placeholder">
+          <div class="gallery-visual gallery-visual--interior" aria-hidden="true"><span></span></div>
+          <div class="gallery-card-copy"><p class="gallery-format">Место для фото</p><h3>Детали салона</h3></div>
+        </article>
+      </li>
+      <li class="gallery-item">
+        <article class="gallery-card gallery-card--placeholder">
+          <div class="gallery-visual gallery-visual--motion" aria-hidden="true"><span></span></div>
+          <div class="gallery-card-copy"><p class="gallery-format">Место для видео</p><h3>Как проходит работа</h3></div>
+        </article>
+      </li>
+    </ul>
+  </div>
+  <dialog class="gallery-dialog" id="gallery-dialog" aria-labelledby="gallery-dialog-title">
+    <div class="gallery-dialog-body">
+      <div class="gallery-dialog-head">
+        <h3 id="gallery-dialog-title"></h3>
+        <button class="gallery-close" type="button" aria-label="Закрыть галерею">×</button>
+      </div>
+      <div class="gallery-dialog-media"></div>
+      <p class="gallery-dialog-alert" role="status" hidden></p>
+      <p class="gallery-dialog-caption" hidden></p>
+    </div>
+  </dialog>
+</section>
+
     <section id="process" class="process section" aria-labelledby="process-title">
       <div class="shell">
         <div class="section-head">
           <h2 class="section-title" id="process-title">От осмотра<br>до результата</h2>
-          <p>Пример того, как может пройти визит на детейлинг.</p>
+          <p>Как может пройти визит на детейлинг.</p>
         </div>
         <ol class="process-grid">
           <li><span class="process-number" aria-hidden="true">01</span><h3>Осмотр</h3><p>Проверяем состояние кузова или салона и обсуждаем, что вы хотите изменить.</p></li>
@@ -206,21 +259,27 @@
       </div>
     </section>
 
+    <div data-content-reviews hidden></div>
+
     <section class="contact shell" id="contact" aria-labelledby="contact-title">
       <div class="contact-layout">
         <div>
           <h2 class="section-title" id="contact-title">Обсудить автомобиль</h2>
-          <p>Мурманск, ул. Академика Книповича, 46а</p>
-          <p>Вопросы по услугам можно задать Александру в его рабочем Telegram. На демонстрационном сайте формы записи нет.</p>
+          <p id="contact-address" hidden></p>
+          <p id="contact-description">Уточнить подходящую услугу, срок и стоимость можно у Александра в Telegram.</p>
         </div>
-        <a class="button button-primary" href="https://t.me/star1x51" rel="noreferrer">Открыть Telegram <span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" href="https://t.me/star1x51" rel="noreferrer"><span id="contact-label">Открыть Telegram</span> <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer shell">
-    <p>Darktime <span aria-hidden="true">/</span> Демонстрационный сайт</p>
-    <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
+    <div class="footer-base">
+      <p><span data-content="siteCopy.footerNote">Концепт сайта</span> <span data-content="brand.name">Darktime</span></p>
+      <a href="./privacy.html" data-content-privacy>Реквизиты и конфиденциальность</a>
+      <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
+    </div>
+    <dl class="legal-list" data-content-legal hidden></dl>
   </footer>
 </body>
 </html>

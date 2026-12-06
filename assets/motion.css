@@ -1,0 +1,130 @@
+@keyframes studio-enter {
+  from { opacity: .7; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes studio-plate {
+  from { opacity: .86; transform: translateY(12px) scale(.986); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes studio-detail {
+  from { opacity: .72; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes studio-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready {
+    --studio-ease: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .motion-ready .hero-copy > * {
+    animation: studio-enter .56s var(--studio-ease) backwards;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+
+  .motion-ready .hero-copy > :nth-child(2) { --hero-delay: 46ms; }
+  .motion-ready .hero-copy > :nth-child(3) { --hero-delay: 90ms; }
+  .motion-ready .hero-copy > :nth-child(4) { --hero-delay: 135ms; }
+  .motion-ready .hero-copy > :nth-child(5) { --hero-delay: 170ms; }
+
+  .motion-ready .hero .comparison {
+    animation: studio-plate .64s var(--studio-ease) 55ms backwards;
+  }
+
+  .motion-arrived :is(.section-head, .lab-tabs, .lab-intro, .contact-layout) {
+    animation: studio-enter .56s var(--studio-ease) backwards;
+  }
+
+  .motion-arrived :is(.service-list, .gallery-grid, .process-grid, .faq-list, .review-grid, .reviews-grid) > * {
+    animation: studio-enter .47s var(--studio-ease) backwards;
+    animation-delay: var(--studio-delay, 70ms);
+  }
+
+  .motion-arrived :is(.service-list, .gallery-grid, .process-grid, .faq-list, .review-grid, .reviews-grid) > :nth-child(2) { --studio-delay: 114ms; }
+  .motion-arrived :is(.service-list, .gallery-grid, .process-grid, .faq-list, .review-grid, .reviews-grid) > :nth-child(3) { --studio-delay: 158ms; }
+  .motion-arrived :is(.service-list, .gallery-grid, .process-grid, .faq-list, .review-grid, .reviews-grid) > :nth-child(4) { --studio-delay: 202ms; }
+
+  .motion-ready .button,
+  .motion-ready .header-contact {
+    transition: background-color .18s ease, box-shadow .22s ease, border-color .2s ease, color .2s ease;
+  }
+
+  .motion-ready .button-primary:hover {
+    box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+
+  .motion-ready .button-primary {
+    position: relative;
+  }
+
+  .motion-ready .button-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(52px circle at var(--beam-x, 50%) var(--beam-y, 50%), #fff9cead, transparent 91%);
+    transition: opacity .25s ease;
+  }
+
+  .motion-ready .button-primary.motion-lit::after { opacity: .48; }
+
+  .motion-ready .comparison:focus-within .comparison-divider span,
+  .motion-ready .comparison-media:active .comparison-divider span {
+    box-shadow: 0 0 0 4px #080b0f95, 0 0 20px color-mix(in srgb, var(--accent) 65%, transparent);
+  }
+
+  .motion-ready .comparison-divider span {
+    transition: box-shadow .24s var(--studio-ease);
+  }
+
+  .motion-ready :is(summary, .toggle-icon) {
+    transition: background-color .2s ease, border-color .22s ease;
+  }
+
+  .motion-ready .toggle-icon::after { transition: transform .24s var(--studio-ease), opacity .22s ease; }
+  .motion-ready details[open] .toggle-icon::after {
+    display: block;
+    transform: translate(-50%, -50%) rotate(0);
+    opacity: 0;
+  }
+
+  .motion-ready .service[open] .service-body,
+  .motion-ready .faq-list details[open] > p,
+  .motion-ready .lab-panel[role="tabpanel"]:not([hidden]) .lab-body {
+    animation: studio-detail .27s var(--studio-ease);
+  }
+
+  .motion-ready .gallery-dialog[open] .gallery-dialog-body {
+    animation: studio-enter .32s var(--studio-ease);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .motion-ready .site-header::after {
+      content: "";
+      position: fixed;
+      z-index: 4;
+      inset: 0 0 auto;
+      height: 2px;
+      background: linear-gradient(90deg, #89731e, var(--accent) 65%, #fff4bf);
+      pointer-events: none;
+      transform-origin: left center;
+      animation: studio-progress auto linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  .motion-ready .hero .comparison { animation-duration: .43s; }
+  .motion-arrived :is(.service-list, .gallery-grid, .process-grid, .faq-list, .review-grid, .reviews-grid) > * {
+    animation-delay: min(var(--studio-delay, 45ms), 90ms);
+  }
+}

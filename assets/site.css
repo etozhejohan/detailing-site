@@ -187,19 +187,6 @@ section[id] { scroll-margin-block-start: 22px; }
   clip-path: inset(0 calc(100% - var(--split)) 0 0);
 }
 
-.comparison-before img { filter: brightness(.83) contrast(.79) saturate(.68); }
-
-.comparison-swirl {
-  position: absolute;
-  inset: 34% 15% 34% 6%;
-  background:
-    repeating-radial-gradient(ellipse at 60% 65%, transparent 0 9px, #c2d0e06b 10px, transparent 10.7px 15px),
-    radial-gradient(ellipse at center, #d6e5f544, transparent 70%);
-  mask-image: radial-gradient(ellipse closest-side, #000 16%, transparent 100%);
-  transform: rotate(-12deg);
-  opacity: .8;
-}
-
 .comparison-divider { position: absolute; inset: 0 auto 0 var(--split); display: grid; place-items: center; width: 2px; background: var(--accent); transform: translateX(-50%); }
 .comparison-divider span {
   position: absolute;
