@@ -1,0 +1,280 @@
+.lab-section {
+  padding-block: clamp(4.75rem, 9vw, 8rem);
+  border-block: 1px solid var(--line, #2a333d);
+  background: #0c1015;
+}
+
+.lab-section [hidden] { display: none; }
+
+.lab-intro {
+  max-inline-size: 41rem;
+  margin-block: 1rem 2rem;
+  color: var(--muted, #aeb7c2);
+}
+
+.lab-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  margin-block-end: 1rem;
+}
+
+.lab-tab {
+  --lab-tab-color: #ff7a2f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .65rem;
+  min-block-size: 3rem;
+  padding: .5rem .55rem;
+  border: 1px solid var(--line, #2a333d);
+  border-radius: .4rem;
+  background: var(--surface, #10151b);
+  color: var(--text, #f1f3f5);
+  font: inherit;
+  font-size: .88rem;
+  cursor: pointer;
+}
+
+.lab-tab--ceramic { --lab-tab-color: #6cb8ff; }
+.lab-tab--cleaning { --lab-tab-color: #3ddc97; }
+.lab-tab--sound { --lab-tab-color: #9a8cff; }
+
+.lab-tab::before {
+  content: "";
+  flex: none;
+  inline-size: .42rem;
+  block-size: .42rem;
+  border-radius: 50%;
+  background: var(--lab-tab-color);
+}
+
+.lab-tab:hover { border-color: #aeb7c2; }
+.lab-tab[aria-selected="true"] {
+  border-color: var(--accent, #f5cf1e);
+  background: #222012;
+}
+
+.lab-tab:focus-visible,
+.lab-range-wrap input:focus-visible {
+  outline: 2px solid var(--accent, #f5cf1e);
+  outline-offset: 3px;
+}
+
+.lab-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  border: 1px solid var(--line, #2a333d);
+  border-radius: .8rem;
+  overflow: hidden;
+  background: var(--surface, #10151b);
+}
+
+.lab-panel + .lab-panel { margin-block-start: 1rem; }
+.lab-tabs:not([hidden]) ~ .lab-panel { margin-block-start: 0; }
+
+.lab-visual {
+  --lab-edge: 50%;
+  position: relative;
+  min-block-size: clamp(13rem, 27vw, 22rem);
+  isolation: isolate;
+  overflow: hidden;
+  background: #101923;
+}
+
+.lab-state,
+.lab-state::before,
+.lab-state::after {
+  position: absolute;
+  inset: 0;
+}
+
+.lab-state::before,
+.lab-state::after {
+  content: "";
+}
+
+.lab-state--before { clip-path: inset(0 calc(100% - var(--lab-edge)) 0 0); }
+
+.lab-visual--polish .lab-state {
+  background:
+    linear-gradient(119deg, transparent 34%, #66819c 42%, #f5fbff 44%, #f5fbff 45%, #647995 47%, transparent 53%),
+    radial-gradient(ellipse at 42% 25%, #43596f 0%, #14202d 48%, #080d13 78%);
+}
+
+.lab-visual--polish .lab-state::after {
+  background:
+    repeating-linear-gradient(123deg, transparent 0 39px, #b2d8fa2f 40px 42px, transparent 43px 67px);
+  mask-image: radial-gradient(ellipse at 55% 40%, #000 2%, transparent 68%);
+}
+
+.lab-visual--polish .lab-state--before {
+  background:
+    radial-gradient(ellipse at 42% 25%, #8a9ba8a8 1%, transparent 62%),
+    linear-gradient(119deg, transparent 31%, #778695 40%, #c1ced7 44%, #93a0aa 47%, transparent 60%),
+    #182430;
+}
+
+.lab-visual--polish .lab-state--before::before {
+  background:
+    repeating-radial-gradient(ellipse at 39% 45%, transparent 0 9px, #d6e5f552 10px 11px, transparent 12px 19px),
+    repeating-radial-gradient(ellipse at 70% 59%, transparent 0 17px, #f4fbff47 18px 19px, transparent 20px 24px);
+  mask-image: radial-gradient(ellipse at 39% 48%, #000 10%, transparent 69%);
+  transform: rotate(12deg) scale(1.2);
+}
+
+.lab-visual--ceramic .lab-state {
+  background:
+    linear-gradient(142deg, transparent 28%, #2c5a73 47%, #16313f 49%, transparent 62%),
+    radial-gradient(ellipse at 65% 36%, #244b64, #111b26 68%);
+}
+
+.lab-visual--ceramic .lab-state--after::before {
+  --droplet: ellipse at 48% 34%, #def9ff 0%, #78b9d1 15%, #31566d 28%, #102c3b 52%, #70abc3 58%, transparent 62%;
+  background:
+    radial-gradient(var(--droplet)) 59% 31% / 2.4rem 1.9rem,
+    radial-gradient(var(--droplet)) 87% 45% / 3.8rem 2.9rem,
+    radial-gradient(var(--droplet)) 74% 58% / 1.15rem 1rem,
+    radial-gradient(var(--droplet)) 68% 68% / 2.8rem 2.3rem,
+    radial-gradient(var(--droplet)) 91% 74% / 2rem 1.6rem,
+    radial-gradient(var(--droplet)) 69% 21% / 1.4rem 1rem,
+    radial-gradient(var(--droplet)) 36% 58% / 3.1rem 2.7rem,
+    radial-gradient(var(--droplet)) 19% 34% / 2.8rem 2.3rem;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 .45rem .22rem #020508a8);
+}
+
+.lab-visual--ceramic .lab-state--before::before {
+  background:
+    radial-gradient(ellipse at 28% 42%, #7cbfd88f, #6eaac366 46%, #a1e2f5a8 51%, transparent 55%) 13% 51% / 31% 43% no-repeat,
+    radial-gradient(ellipse at 47% 42%, #7cbfd855, #84bfd870 43%, #a1e2f58f 47%, transparent 54%) 45% 28% / 39% 35% no-repeat,
+    radial-gradient(ellipse at 47% 42%, #7cbfd833, #a1e2f57a 47%, transparent 54%) 77% 66% / 36% 29% no-repeat;
+  transform: rotate(-17deg) scale(1.1);
+}
+
+.lab-visual--cleaning .lab-state {
+  background:
+    linear-gradient(115deg, #121b25, #4a6067 47%, #222b38 84%);
+}
+
+.lab-visual--cleaning .lab-state::before {
+  background:
+    repeating-linear-gradient(32deg, #bad2d036 0 1px, #10171d77 1px 3px, transparent 3px 4px),
+    repeating-linear-gradient(126deg, #bad2d040 0 1px, transparent 1px 3px, #10171d44 3px 4px);
+}
+
+.lab-visual--cleaning .lab-state--before::after {
+  background:
+    radial-gradient(ellipse at 25% 35%, #48351ced 0%, #84734482 14%, transparent 28%),
+    radial-gradient(ellipse at 39% 53%, #725b36c7 0%, #56462770 20%, transparent 31%),
+    radial-gradient(ellipse at 63% 46%, #8d744499 0%, transparent 26%),
+    radial-gradient(ellipse at 14% 64%, #61533acf 0%, transparent 17%);
+}
+
+.lab-visual--sound .lab-state {
+  --wave: #8d7cfa;
+  background:
+    linear-gradient(transparent calc(50% - .5px), #ab9bff66 50%, transparent calc(50% + 1px)),
+    repeating-linear-gradient(0deg, #64729b2b 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, #64729b2b 0 1px, transparent 1px 24px),
+    radial-gradient(ellipse at 45% 50%, #272442 0%, #0e1320 73%);
+}
+
+.lab-visual--sound .lab-state::before {
+  inset: 23% 0;
+  background: repeating-linear-gradient(90deg, var(--wave) 0 4px, transparent 4px 8px);
+  clip-path: polygon(
+    0 42%, 4% 32%, 8% 36%, 12% 9%, 16% 26%, 20% 1%, 24% 31%,
+    28% 19%, 32% 38%, 36% 22%, 40% 3%, 44% 17%, 48% 34%, 52% 43%,
+    56% 24%, 60% 32%, 64% 12%, 68% 39%, 72% 21%, 76% 10%, 80% 34%,
+    84% 41%, 88% 22%, 92% 39%, 96% 31%, 100% 44%, 100% 56%,
+    96% 69%, 92% 61%, 88% 78%, 84% 59%, 80% 66%, 76% 90%, 72% 79%,
+    68% 61%, 64% 88%, 60% 68%, 56% 76%, 52% 57%, 48% 66%, 44% 83%,
+    40% 97%, 36% 78%, 32% 62%, 28% 81%, 24% 69%, 20% 99%, 16% 74%,
+    12% 91%, 8% 64%, 4% 68%, 0 58%
+  );
+}
+
+.lab-visual--sound .lab-state--after::before {
+  transform: scaleY(.38);
+}
+
+.lab-divider {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--lab-edge);
+  inline-size: 2px;
+  transform: translateX(-50%);
+  background: var(--accent, #f5cf1e);
+  box-shadow: 0 0 .7rem #080b0f;
+}
+
+.lab-caption {
+  position: absolute;
+  inset-block-start: .8rem;
+  padding: .35rem .55rem;
+  border: 1px solid #8794a568;
+  border-radius: .3rem;
+  background: #0a1018;
+  color: #f1f3f5;
+  font-size: .75rem;
+  line-height: 1.4;
+}
+
+.lab-caption--before { inset-inline-start: .8rem; }
+.lab-caption--after { inset-inline-end: .8rem; }
+
+.lab-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.15rem, 4vw, 3.25rem);
+}
+
+.lab-body h3 {
+  margin: 0 0 .75rem;
+  font-family: var(--display, sans-serif);
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  line-height: 1.35;
+}
+
+.lab-body p {
+  margin: 0;
+  color: var(--muted, #aeb7c2);
+}
+
+.lab-range-wrap { margin-block-start: 1.5rem; }
+
+.lab-range-wrap label {
+  display: block;
+  font-weight: 600;
+  font-size: .875rem;
+}
+
+.lab-range-wrap input {
+  display: block;
+  inline-size: 100%;
+  block-size: 2.75rem;
+  margin: .35rem 0;
+  accent-color: var(--accent, #f5cf1e);
+  cursor: ew-resize;
+}
+
+.lab-range-labels {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  color: var(--muted, #aeb7c2);
+  font-size: .75rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 700px) {
+  .lab-panel { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .lab-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab-body { padding-block: 1.25rem 1.5rem; }
+}

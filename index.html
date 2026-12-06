@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Детейлинг Александра | Демонстрационный сайт</title>
+  <meta name="description" content="Демонстрационная витрина автодетейлинга. Полировка кузова, керамическое покрытие, химчистка салона и шумоизоляция.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#080b0f">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Детейлинг Александра">
+  <meta property="og:description" content="Демонстрационный сайт с интерактивом «до и после» и четырьмя опытами по уходу за автомобилем.">
+  <link rel="icon" href="./assets/img/mark.png" type="image/png">
+  <link rel="preload" href="./assets/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/fonts.css">
+  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/lab.css">
+  <script defer src="./assets/site.js"></script>
+  <script defer src="./assets/lab.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="site-header" id="top">
+    <div class="shell header-layout">
+      <a class="brand" href="#top">
+        <img src="./assets/img/mark.png" width="38" height="38" alt="">
+        <span><strong>Александр</strong><small>Автодетейлинг</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Разделы сайта">
+        <a href="#services">Услуги</a>
+        <a href="#lab">Лаборатория</a>
+        <a href="#process">Этапы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="header-contact" href="#contact">Контакт <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="demo-label">Демонстрационный сайт</p>
+          <h1 id="hero-title">Зеркало<br>вместо<br>паутинки</h1>
+          <p class="hero-intro">Полировка кузова, керамика, химчистка салона и шумоизоляция. Сравните, как выглядит лак под инспекционным светом.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#services">Выбрать услугу</a>
+            <a class="button button-outline" href="#lab">Смотреть опыты</a>
+          </div>
+        </div>
+
+        <figure class="comparison">
+          <div class="comparison-media" id="paint-comparison">
+            <img class="comparison-image" src="./assets/img/inspection.webp" srcset="./assets/img/inspection-small.webp 768w, ./assets/img/inspection.webp 1440w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1290px) 57vw, 716px" width="1440" height="960" alt="Графитовое купе с отражением шестигранных ламп на капоте" fetchpriority="high">
+            <div class="comparison-before" aria-hidden="true">
+              <img class="comparison-image" src="./assets/img/inspection.webp" srcset="./assets/img/inspection-small.webp 768w, ./assets/img/inspection.webp 1440w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1290px) 57vw, 716px" width="1440" height="960" alt="">
+              <div class="comparison-swirl"></div>
+            </div>
+            <div class="comparison-divider" aria-hidden="true"><span>‹ ›</span></div>
+            <span class="comparison-label comparison-label-before">До</span>
+            <span class="comparison-label comparison-label-after">После</span>
+          </div>
+          <figcaption class="comparison-footer">
+            <label for="paint-slider">Граница «до / после»</label>
+            <input id="paint-slider" type="range" min="0" max="100" value="44" aria-describedby="paint-caption">
+            <small id="paint-caption">Сгенерированная иллюстрация</small>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="services" class="services section shell" aria-labelledby="services-title">
+      <div class="section-head">
+        <h2 class="section-title" id="services-title">Услуги детейлинга</h2>
+        <p>Откройте услугу, чтобы посмотреть, какие задачи она решает.</p>
+      </div>
+      <div class="service-list">
+        <details class="service service-polish">
+          <summary><span class="service-dot"></span><span class="service-title">Полировка кузова</span><span class="service-note">Блеск и чёткость отражений</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="service-body"><p>Абразивная полировка помогает уменьшить заметность мелких рисок и матовых участков. Глубокие царапины требуют отдельного осмотра.</p><ul><li>Осмотр под направленным светом</li><li>Проверка толщины лакокрасочного покрытия</li><li>Подбор степени коррекции</li></ul></div>
+        </details>
+        <details class="service service-ceramic">
+          <summary><span class="service-dot"></span><span class="service-title">Керамическое покрытие</span><span class="service-note">Меньше воды на поверхности</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="service-body"><p>На подготовленном кузове гидрофобное покрытие собирает воду в капли и упрощает уход. Песок и камни могут повредить кузов и с покрытием.</p><ul><li>Очистка и подготовка кузова</li><li>Подбор покрытия</li><li>Рекомендации по дальнейшему уходу</li></ul></div>
+        </details>
+        <details class="service service-clean">
+          <summary><span class="service-dot"></span><span class="service-title">Химчистка салона</span><span class="service-note">Сиденья, ковры и обивка</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="service-body"><p>Технологию очистки выбирают по материалу и виду загрязнения. Старые пятна и выцветание оценивают отдельно.</p><ul><li>Проверка средства на незаметном участке</li><li>Очистка текстиля и обивки</li><li>Просушка после влажной обработки</li></ul></div>
+        </details>
+        <details class="service service-sound">
+          <summary><span class="service-dot"></span><span class="service-title">Шумоизоляция</span><span class="service-note">Двери, пол или колёсные арки</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="service-body"><p>Материалы и зоны обработки подбирают по источнику шума. Если есть скрип или гул, сначала стоит выяснить его причину.</p><ul><li>Определение источника шума</li><li>Подбор зон и материалов</li><li>Обработка и контроль сборки</li></ul></div>
+        </details>
+      </div>
+    </section>
+
+<section class="lab-section" id="lab" aria-labelledby="lab-heading">
+  <div class="shell">
+    <p class="section-eyebrow">Лаборатория</p>
+    <h2 class="section-title" id="lab-heading">В чём разница</h2>
+    <p class="lab-intro">Четыре схемы показывают, как меняются отражение, поведение воды, фактура и уровень шума.</p>
+    <div class="lab-tabs" hidden aria-label="Выбор опыта">
+      <button class="lab-tab lab-tab--polish" type="button" id="lab-tab-polish" aria-controls="lab-panel-polish">Полировка</button>
+      <button class="lab-tab lab-tab--ceramic" type="button" id="lab-tab-ceramic" aria-controls="lab-panel-ceramic">Керамика</button>
+      <button class="lab-tab lab-tab--cleaning" type="button" id="lab-tab-cleaning" aria-controls="lab-panel-cleaning">Химчистка</button>
+      <button class="lab-tab lab-tab--sound" type="button" id="lab-tab-sound" aria-controls="lab-panel-sound">Шумоизоляция</button>
+    </div>
+    <div class="lab-panel" id="lab-panel-polish">
+      <div class="lab-visual lab-visual--polish" aria-hidden="true">
+        <div class="lab-state lab-state--after"></div>
+        <div class="lab-state lab-state--before"></div>
+        <div class="lab-divider"></div>
+        <span class="lab-caption lab-caption--before">Риски</span>
+        <span class="lab-caption lab-caption--after">Ровный лак</span>
+      </div>
+      <div class="lab-body">
+        <h3>Полировка лака</h3>
+        <p>Рассеянный свет подчёркивает мелкие круговые риски. На более ровном участке контур лампы отражается чётче.</p>
+        <div class="lab-range-wrap" hidden>
+          <label for="lab-range-polish">Сравнить отражения</label>
+          <input type="range" min="0" max="100" value="50" id="lab-range-polish">
+          <div class="lab-range-labels" aria-hidden="true"><span>Ровный лак</span><span>Риски</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="lab-panel" id="lab-panel-ceramic">
+      <div class="lab-visual lab-visual--ceramic" aria-hidden="true">
+        <div class="lab-state lab-state--after"></div>
+        <div class="lab-state lab-state--before"></div>
+        <div class="lab-divider"></div>
+        <span class="lab-caption lab-caption--before">Без покрытия</span>
+        <span class="lab-caption lab-caption--after">С покрытием</span>
+      </div>
+      <div class="lab-body">
+        <h3>Как ведёт себя вода</h3>
+        <p>На поверхности с гидрофобным покрытием вода собирается в капли. На схеме можно сравнить форму воды по обе стороны границы.</p>
+        <div class="lab-range-wrap" hidden>
+          <label for="lab-range-ceramic">Сравнить поведение воды</label>
+          <input type="range" min="0" max="100" value="50" id="lab-range-ceramic">
+          <div class="lab-range-labels" aria-hidden="true"><span>С покрытием</span><span>Без покрытия</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="lab-panel" id="lab-panel-cleaning">
+      <div class="lab-visual lab-visual--cleaning" aria-hidden="true">
+        <div class="lab-state lab-state--after"></div>
+        <div class="lab-state lab-state--before"></div>
+        <div class="lab-divider"></div>
+        <span class="lab-caption lab-caption--before">Загрязнение</span>
+        <span class="lab-caption lab-caption--after">После очистки</span>
+      </div>
+      <div class="lab-body">
+        <h3>Фактура обивки</h3>
+        <p>Загрязнение делает ткань неоднородной. Схема показывает, как очистка меняет вид материала при одинаковом освещении.</p>
+        <div class="lab-range-wrap" hidden>
+          <label for="lab-range-cleaning">Сравнить фактуру ткани</label>
+          <input type="range" min="0" max="100" value="50" id="lab-range-cleaning">
+          <div class="lab-range-labels" aria-hidden="true"><span>После очистки</span><span>Загрязнение</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="lab-panel" id="lab-panel-sound">
+      <div class="lab-visual lab-visual--sound" aria-hidden="true">
+        <div class="lab-state lab-state--after"></div>
+        <div class="lab-state lab-state--before"></div>
+        <div class="lab-divider"></div>
+        <span class="lab-caption lab-caption--before">Без обработки</span>
+        <span class="lab-caption lab-caption--after">С обработкой</span>
+      </div>
+      <div class="lab-body">
+        <h3>Дорожный шум</h3>
+        <p>Шумоизоляционные материалы помогают ослабить звук и вибрацию панелей. Амплитуда на схеме условная.</p>
+        <div class="lab-range-wrap" hidden>
+          <label for="lab-range-sound">Сравнить амплитуду</label>
+          <input type="range" min="0" max="100" value="50" id="lab-range-sound">
+          <div class="lab-range-labels" aria-hidden="true"><span>С обработкой</span><span>Без обработки</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section id="process" class="process section" aria-labelledby="process-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 class="section-title" id="process-title">От осмотра<br>до результата</h2>
+          <p>Пример того, как может пройти визит на детейлинг.</p>
+        </div>
+        <ol class="process-grid">
+          <li><span class="process-number" aria-hidden="true">01</span><h3>Осмотр</h3><p>Проверяем состояние кузова или салона и обсуждаем, что вы хотите изменить.</p></li>
+          <li><span class="process-number" aria-hidden="true">02</span><h3>План работ</h3><p>Согласуем объём, материалы и порядок работ после оценки автомобиля.</p></li>
+          <li><span class="process-number" aria-hidden="true">03</span><h3>Проверка</h3><p>Осматриваем обработанные зоны вместе и обсуждаем дальнейший уход.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="faq" class="faq section shell" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 class="section-title" id="faq-title">Частые вопросы</h2>
+      </div>
+      <div class="faq-list">
+        <details><summary>Можно ли отполировать глубокую царапину?<span class="toggle-icon" aria-hidden="true"></span></summary><p>Абразивная полировка работает в пределах верхнего слоя покрытия. Если повреждение дошло до грунта или металла, его оценивают отдельно.</p></details>
+        <details><summary>От чего зависят цена и срок работ?<span class="toggle-icon" aria-hidden="true"></span></summary><p>На оценку влияют состояние автомобиля, размер и количество зон обработки, выбранные материалы и время на подготовку или просушку.</p></details>
+        <details><summary>Когда можно мыть кузов после керамики?<span class="toggle-icon" aria-hidden="true"></span></summary><p>Срок зависит от конкретного состава и условий нанесения. Уточните у мастера, когда можно мыть кузов и какие средства использовать.</p></details>
+        <details><summary>Что подготовить к обсуждению работ?<span class="toggle-icon" aria-hidden="true"></span></summary><p>Модель автомобиля, желаемую услугу и описание участка, который требует внимания. Для первоначальной оценки могут пригодиться фотографии при хорошем освещении.</p></details>
+      </div>
+    </section>
+
+    <section class="contact shell" id="contact" aria-labelledby="contact-title">
+      <div class="contact-layout">
+        <div>
+          <h2 class="section-title" id="contact-title">Обсудить автомобиль</h2>
+          <p>Вопросы по услугам можно задать Александру в его рабочем Telegram. На демонстрационном сайте формы записи нет.</p>
+        </div>
+        <a class="button button-primary" href="https://t.me/star1x51" rel="noreferrer">Открыть Telegram <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <p>Детейлинг Александра <span aria-hidden="true">/</span> Демонстрационный сайт</p>
+    <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
