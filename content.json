@@ -108,19 +108,20 @@
   "gallery": [],
   "reviews": [],
   "legal": {
-    "operatorType": "",
-    "name": "",
-    "inn": "",
-    "ogrn": "",
-    "registeredBy": "",
+    "operatorType": "Индивидуальный предприниматель",
+    "name": "Пленников Александр Иванович",
+    "inn": "519099050967",
+    "ogrn": "323510000020320",
+    "registeredBy": "Управление Федеральной налоговой службы по Мурманской области",
     "address": "",
     "hours": "",
-    "email": "",
+    "email": "plennikov51@gmail.com",
     "ownerName": "",
     "ownerAddress": "",
     "ownerEmail": "",
     "privacyUrl": "./privacy.html",
-    "privacyDetails": ""
+    "privacyDetails": "",
+    "registrationDate": "22.08.2023"
   },
   "siteCopy": {
     "heroTag": "Детейлинг в Мурманске",

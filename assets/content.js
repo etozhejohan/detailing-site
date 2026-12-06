@@ -56,7 +56,7 @@
       const value = string(record[key]);
 
       for (const node of target(field, selector)) {
-        if (field === 'contact.address') node.hidden = !value;
+        if (field === 'contact.address') { node.hidden = !value; node.closest('[data-policy-studio-address]')?.toggleAttribute('hidden', !value); }
         if (!value) {
           if (field === 'contact.address') node.textContent = '';
           continue;
@@ -217,8 +217,8 @@
   }
 
   const legalFields = [
-    ['name', 'Исполнитель'], ['operatorType', 'Статус исполнителя'], ['inn', 'ИНН'],
-    ['ogrn', 'ОГРН или ОГРНИП'], ['registeredBy', 'Регистрирующий орган'],
+    ['name', 'Исполнитель услуг'], ['operatorType', 'Статус исполнителя'], ['inn', 'ИНН'],
+    ['ogrn', 'ОГРН или ОГРНИП'], ['registrationDate', 'Дата регистрации'], ['registeredBy', 'Регистрирующий орган'],
     ['address', 'Адрес исполнителя'], ['hours', 'Режим работы'], ['email', 'Почта исполнителя'],
     ['ownerName', 'Владелец сайта'], ['ownerAddress', 'Адрес владельца сайта'],
     ['ownerEmail', 'Почта для обращений']
@@ -226,21 +226,24 @@
 
   function renderLegal(legal) {
     if (!legal) return;
-    const info = legalFields.map(([key, label]) => [label, string(legal[key])]).filter(([, value]) => value);
+    const known = legalFields.filter(([key]) => string(legal[key]));
     for (const list of document.querySelectorAll('[data-content-legal]')) {
       list.replaceChildren();
-      list.hidden = !info.length;
-      for (const [label, value] of info) {
+      const fields = list.dataset.contentLegal === 'compact'
+        ? known.filter(([key]) => key === 'name' || key === 'inn')
+        : known;
+      list.hidden = !fields.length;
+      for (const [key, label] of fields) {
+        const value = string(legal[key]);
         const term = element('dt', '', label);
         const description = element('dd', '', value);
         description.style.whiteSpace = 'pre-line';
         list.append(term, description);
       }
     }
-    const completeDisclosure = ['name', 'address', 'ownerName', 'ownerAddress', 'ownerEmail'].every((key) => string(legal[key]));
+    const completeDisclosure = ['ownerName', 'ownerAddress', 'ownerEmail'].every((key) => string(legal[key]));
     for (const note of document.querySelectorAll('[data-legal-empty]')) {
       note.hidden = completeDisclosure;
-      if (info.length && !completeDisclosure) note.textContent = 'Часть реквизитов уточняется.';
     }
     const policyDetails = string(legal.privacyDetails);
     for (const note of document.querySelectorAll('[data-content-privacy-details]')) {
